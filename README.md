@@ -627,7 +627,7 @@ The website supports both light and dark themes with an easy toggle switch in th
 | Workflow | Purpose |
 | --- | --- |
 | `jekyll.yml` | Builds and tests PRs; publishes main through Pages, verifies the live release, then purges changed website URLs. |
-| `update-search.yml` | Pulls the search index from [comphy-lab/comphy-search](https://github.com/comphy-lab/comphy-search) daily at 04:00 UTC and on content changes. |
+| `update-search.yml` | Imports a reviewed, pinned revision of the search index from [comphy-lab/comphy-search](https://github.com/comphy-lab/comphy-search) on the 1st and 15th (or manually), validates it against the live blog sitemap, and opens a PR. |
 | `content-rules-checks.yml` | Runs `validate-content-rules.sh` and the trigger-parity check. |
 | `maintenance-regression-checks.yml` | Regression suite for housekeeping scripts (deploy, validators). |
 | `teaching-content-checks.yml` | markdownlint + Prettier gate for `_teaching/` pages. |
@@ -648,19 +648,33 @@ sourced from
 
 Filtering rules:
 
-- Only indexes markdown files where `publish: false` is **not** set in
-  frontmatter.
-- Excludes any file with "todo" in the filename (case-insensitive).
+- The generator indexes a blog Markdown file only when its frontmatter
+  has an explicit top-level `publish: true` (Quartz's ExplicitPublish
+  rule). Files with `publish: false` or no flag are skipped.
+- Files under folders the blog's Quartz build ignores (`docs/`,
+  `_quartz/`, `_scripts/`, `private/`, `templates/`, …) and internal-note
+  prefixes (`Private`, `0_ToDo`, `Admin`, …) are skipped.
+- Before an index is imported here,
+  `.github/scripts/validate-search-index.py` rejects it if any
+  `blogs.comphy-lab.org` entry is not listed in the live blog's
+  `sitemap.xml`, or sits in a Quartz-ignored folder. A draft therefore
+  cannot ship even if the generator regresses.
+- `assets/js/search-manager.js` also drops Quartz-ignored folders at
+  load time as a last line of defence.
+
+Note that `CoMPhy-Lab-Blogs` is a public repository: `publish: false`
+keeps a page off the blog and out of search, but its source stays
+readable on GitHub.
 
 Index refresh:
 
-- Daily via GitHub Actions.
-- On pushes that change markdown/HTML.
-- Manually via the Actions tab.
+- comphy-search regenerates on the 1st and 15th, or manually.
+- This site imports only the revision pinned in the
+  `COMPHY_SEARCH_REVISION` repository variable, via a reviewed PR.
 
 The split-repo approach centralises search generation, reads raw
-markdown from source, respects `publish:` flags, and avoids web-scraping
-rate limits.
+markdown from source, indexes only `publish: true` pages, and avoids
+web-scraping rate limits.
 
 ## Scripts Documentation
 

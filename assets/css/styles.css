@@ -34,14 +34,14 @@
 /* Light Theme Variables */
 :root {
   /* Color System - Primary Colors */
-  --color-primary: #0056b3;
+  --color-primary: var(--c-brand-blue);
   --color-secondary: #2b2b2b;
-  --color-heading-h1: #68236d; /* Purple for h1 headings */
+  --color-heading-h1: var(--c-brand-purple); /* Purple for h1 headings */
   --color-heading-h2: #0156b3; /* Blue for h2 */
   --color-heading-h3: #333; /* Dark gray for h3 */
   --color-text: #333;
-  --color-background: #fff;
-  --color-link: #0056b3;
+  --color-background: var(--c-paper);
+  --color-link: var(--c-brand-blue);
   --color-link-hover: #004494;
 
   /* Color System - Neutrals */
@@ -55,10 +55,10 @@
   --color-gray-xxxdark: #121212;
 
   /* Color System - Accents */
-  --color-strong: #cf4900;
-  --color-blue-bright: #4c6ef5;
+  --color-strong: var(--c-accent-coral-text);
+  --color-blue-bright: var(--c-accent-violet);
   --color-blue-darker: #364fc7;
-  --color-red-bright: #ff6b6b;
+  --color-red-bright: var(--c-accent-red);
   --color-orange-bright: #e76b39;
   --color-bluesky: #0085ff;
   --color-linkedin: #0077b5;
@@ -127,10 +127,7 @@
   --h2-border-color: #2278d4;
   --h2-shadow-color: rgba(14, 69, 148, 0.2);
 
-  /* Box Shadows */
-  --shadow-sm: 0 2px 10px var(--color-black-alpha-10);
-  --shadow-md: 0 4px 15px var(--color-black-alpha-15);
-  --shadow-lg: 0 4px 30px var(--color-black-alpha-20);
+  /* Box shadows come from tokens.css (--shadow-sm/md/lg/soft). */
 
   /* Transitions */
   --transition-fast: all 0.2s ease;
@@ -165,7 +162,7 @@
   --icon-color-wikipedia: var(--color-black);
   --icon-color-github: var(--icon-color-inherited);
   --icon-color-google-scholar: var(--color-orange-bright);
-  --icon-color-newspaper: #68236d;
+  --icon-color-newspaper: var(--c-brand-purple);
   --icon-color-footer-social: var(--color-white);
 
   /* Component Specific - Intro Section */
@@ -196,7 +193,7 @@
   --about-grid-border: var(--color-black-alpha-10);
   --about-social-bg: var(--color-white);
   --about-social-border: var(--color-black-alpha-10);
-  --about-social-header-text: #68236d;
+  --about-social-header-text: var(--c-brand-purple);
   --about-social-header-border: var(--color-black-alpha-10);
   --about-scrollbar-thumb: var(--color-black-alpha-20);
   --about-scrollbar-track: transparent;
@@ -207,7 +204,7 @@
   --about-desc-pre-bg: var(--color-black-alpha-05);
 
   /* Component Specific - Strong Text */
-  --strong-text-color: var(--color-strong, #cf4900);
+  --strong-text-color: var(--color-strong, var(--c-accent-coral-text));
   --strong-highlight-color: var(--color-peru-alpha-35);
   --strong-badge-bg-start: var(--color-blue-bright-alpha-10);
   --strong-badge-bg-end: var(--color-blue-bright-alpha-05);
@@ -353,11 +350,6 @@
   --icon-color-github: var(--color-white);
   --icon-color-google-scholar: var(--color-white);
   --icon-color-newspaper: #9a349f;
-
-  /* Box Shadows */
-  --shadow-sm: 0 2px 10px var(--color-black-alpha-20);
-  --shadow-md: 0 4px 15px var(--color-black-alpha-30);
-  --shadow-lg: 0 4px 30px var(--color-black-alpha-40);
 
   /* Intro Section */
   --intro-content-bg-start: var(--color-darker-gray-alpha-75);
@@ -1336,7 +1328,7 @@ a:hover {
   align-items: center;
   gap: 1rem;
   padding: 1.2rem 2rem;
-  border-bottom: 1px solid #68236d;
+  border-bottom: 1px solid var(--c-brand-purple);
   margin-bottom: 0.5rem;
 }
 
@@ -1362,7 +1354,7 @@ a:hover {
 
 /* More specific selector for News heading with newspaper icon */
 .s-about__social-header:has(.fa-newspaper) h3 {
-  color: #68236d !important;
+  color: var(--c-brand-purple) !important;
 }
 
 [data-theme="dark"] .s-about__social-header:has(.fa-newspaper) h3 {
@@ -1371,8 +1363,8 @@ a:hover {
 
 h3.news-header {
   font-size: 1.75em !important;
-  color: #68236d !important;
-  border-bottom: 2px solid #68236d !important;
+  color: var(--c-brand-purple) !important;
+  border-bottom: 2px solid var(--c-brand-purple) !important;
   padding-bottom: 2px !important;
 }
 
@@ -1904,7 +1896,7 @@ section#featured:after,
 /* About section news icon */
 .s-about__news-icon {
   font-size: 1.75em;
-  color: #68236d;
+  color: var(--c-brand-purple);
 }
 
 /* --------------------------------------------------------------

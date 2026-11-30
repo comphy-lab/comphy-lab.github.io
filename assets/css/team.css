@@ -9,8 +9,8 @@
   --color-gray-xdark: #2a2a2a;
   --color-gray-xxxdark: #121212;
   --color-purple-light: #9a349f;
-  --color-purple-dark: #68236d;
-  --color-blue-bright: #4c6ef5;
+  --color-purple-dark: var(--c-brand-purple);
+  --color-blue-bright: var(--c-accent-violet);
   --color-blue-darker: #364fc7;
   --color-blue-light: #6fa1ff;
   --color-blue-medium: #4c8dff;
@@ -308,7 +308,7 @@
 /* Thesis link styling for team pages */
 .team-member a[href$=".pdf"],
 .team-member a.pdf-link {
-  color: var(--shared-pdf-link-color, #0056b3);
+  color: var(--shared-pdf-link-color, var(--c-brand-blue));
   font-weight: 500;
   display: inline-flex;
   align-items: center;

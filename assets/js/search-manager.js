@@ -27,7 +27,11 @@
     threshold: 0.4,
   };
 
+  // Defence in depth for blog folders the Quartz build ignores (they 404
+  // on blogs.comphy-lab.org). Draft pages are rejected at import time
+  // against the live sitemap; their slugs are deliberately not listed here.
   const INTERNAL_SEARCH_PATTERNS = [
+    /https:\/\/blogs\.comphy-lab\.org\/(?:[^#?]*\/)?(?:docs|_quartz|_scripts|templates|\.github|\.obsidian|\.trash)(?:\/|$)/i,
     /https:\/\/blogs\.comphy-lab\.org\/(?:Private|0_ToDo|Admin|Medical|Personal)(?:\/|[-_]|$)/i,
     /https:\/\/blogs\.comphy-lab\.org\/[^#?]*(?:Registration|NHS|Medical|Clinic|Appointment|Prescription)/i,
     /^(?:Private|0_todo|Admin|Medical|Personal)\b/i,
