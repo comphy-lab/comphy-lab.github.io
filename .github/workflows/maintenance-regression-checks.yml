@@ -18,6 +18,9 @@ on:
       - "tests/news-bullet-regression.test.js"
       - "tests/fixtures/news-bullets/**"
 
+permissions:
+  contents: read
+
 jobs:
   regressions:
     runs-on: ubuntu-latest

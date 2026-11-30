@@ -10,8 +10,9 @@ on:
       - ".github/workflows/sync-org-profile-publications.yml"
   workflow_dispatch:
 
+# Writes use the GitHub App token, not GITHUB_TOKEN.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   sync-org-profile:

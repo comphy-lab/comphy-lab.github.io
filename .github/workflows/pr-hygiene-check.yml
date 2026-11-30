@@ -15,6 +15,9 @@ env:
   # Set to true to make the check block merges instead of warn
   ENFORCE: "false"
 
+permissions:
+  contents: read
+
 jobs:
   hygiene:
     name: PR hygiene — dependency/security separation

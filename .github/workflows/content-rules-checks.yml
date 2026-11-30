@@ -22,6 +22,9 @@ on:
       - "scripts/check-content-rules-trigger-parity.py"
       - "scripts/validate-content-rules.sh"
 
+permissions:
+  contents: read
+
 jobs:
   content-rules:
     runs-on: ubuntu-latest
