@@ -73,7 +73,9 @@ class ValidateSearchIndexTests(unittest.TestCase):
 
     def test_rejects_quartz_ignored_folders_even_without_sitemap(self):
         for path in ("docs/publishing/", "_quartz/x/", "private/x/",
-                     "templates/x/", "README/", "Admin/note/"):
+                     "templates/x/", "README/", "Admin/note/",
+                     "Private-notes/", "private_x/", "0_ToDo-list/",
+                     "Blog/Personal/"):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 self.check([f"https://blogs.comphy-lab.org/{path}"], None)
 

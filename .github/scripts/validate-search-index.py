@@ -10,6 +10,7 @@ Quartz-ignored folders 404 on the blog and must not ship their text here.
 Without it, only the static path denylist below applies.
 """
 import json
+import re
 from pathlib import Path, PurePosixPath
 import sys
 from urllib.parse import unquote, urlsplit
@@ -26,8 +27,13 @@ SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 BLOG_DENIED_PARTS = {
     "_quartz", "_scripts", "docs", ".github", ".pandoc", ".obsidian",
     ".trash", "private", "templates", "readme", "agents", "claude",
-    "private-todo-blog-public", "0_todo", "admin", "medical", "personal",
+    "private-todo-blog-public",
 }
+# Internal-note prefixes, matched like the browser filter: the prefix must
+# end the path part or be followed by "-" or "_" (e.g. Private-notes).
+BLOG_DENIED_PREFIX_RE = re.compile(
+    r"^(?:private|0_todo|admin|medical|personal)(?:[-_]|$)", re.IGNORECASE
+)
 
 
 def blog_page_key(path):
@@ -41,6 +47,7 @@ def blog_page_key(path):
 def is_denied_blog_path(path):
     parts = PurePosixPath(unquote(path)).parts
     return any(part.casefold().removesuffix(".md") in BLOG_DENIED_PARTS
+               or BLOG_DENIED_PREFIX_RE.match(part)
                for part in parts if part != "/")
 
 
