@@ -131,7 +131,7 @@
 }
 
 [data-theme="dark"] .t-member__photo {
-  color: #d99adc;
+  color: var(--c-brand-purple-text);
   background: color-mix(
     in srgb,
     var(--c-brand-purple) 18%,

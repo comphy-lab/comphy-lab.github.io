@@ -94,7 +94,7 @@
   padding-bottom: var(--s-3);
 }
 
-/* .eyebrow keeps its bridge colours: brand purple, #c09bc4 dark. */
+/* .eyebrow keeps its bridge colour: --c-eyebrow (muted purple in dark). */
 .contact-card__heading .eyebrow {
   margin: 0 0 var(--s-2);
 }
@@ -338,7 +338,7 @@
   transform: translateY(-2px);
 }
 
-/* The global dark link rule (:root[data-theme="dark"] a, #8fb8ff)
+/* The global dark link rule (:root[data-theme="dark"] a, --c-brand-blue-text)
    out-specifies single-class selectors; restate card link colours
    under the dark scope so nothing leaks blue. */
 :root[data-theme="dark"] .contact-card__brand {
@@ -375,7 +375,7 @@
 :root[data-theme="dark"] .contact-card__save,
 :root[data-theme="dark"] .contact-card__save:hover,
 :root[data-theme="dark"] .contact-card__save:focus-visible {
-  color: #0c1a19;
+  color: var(--c-btn-fg);
 }
 
 :root[data-theme="dark"] .contact-card__share {

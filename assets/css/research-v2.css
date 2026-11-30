@@ -495,7 +495,7 @@
 }
 
 [data-theme="dark"] .research-content h4 {
-  color: #8fb8ff;
+  color: var(--c-brand-blue-text);
 }
 
 .research-content h4 + ul {

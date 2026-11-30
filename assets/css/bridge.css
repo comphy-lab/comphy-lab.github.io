@@ -35,12 +35,8 @@
   --color-blue-darker: var(--hero-grad-4);
   --color-red-bright: var(--c-accent-red);
 
-  /* Typography — legacy names point at new stacks.
-     Fraunces Fallback matches Fraunces advance width so the
-     swap does not rewrap headings. Loaded Fraunces stays first. */
-  --t-serif:
-    "Fraunces", "Fraunces Fallback", "Source Serif 4", "Iowan Old Style",
-    georgia, serif;
+  /* Typography — legacy names point at new stacks. --t-serif comes
+     from tokens.css, which already lists "Fraunces Fallback". */
   --font-primary: var(--t-sans);
   --font-display: var(--t-display);
 
@@ -72,11 +68,11 @@
    --hero-grad-* here. */
 :root[data-theme="dark"] {
   /* Legacy aliases only — no DS token redefinitions. */
-  --color-primary: #8fb8ff;
+  --color-primary: var(--c-brand-blue-text);
   --color-background: var(--c-paper);
   --color-text: var(--fg-1);
-  --color-heading-h1: #d99adc;
-  --color-heading-h2: #8fb8ff;
+  --color-heading-h1: var(--c-brand-purple-text);
+  --color-heading-h2: var(--c-brand-blue-text);
   --color-heading-h3: var(--fg-strong);
   --color-link: var(--c-accent-teal);
   --color-link-hover: var(--c-accent-teal-hover);
@@ -158,7 +154,7 @@ h6 {
 }
 
 :root[data-theme="dark"] .eyebrow {
-  color: #c09bc4;
+  color: var(--c-eyebrow);
 }
 
 .lede {
@@ -203,15 +199,15 @@ h6 {
 }
 
 :root[data-theme="dark"] .chip--brand {
-  color: #d99adc;
+  color: var(--c-brand-purple-text);
 }
 
 :root[data-theme="dark"] .chip--blue {
-  color: #8fb8ff;
+  color: var(--c-brand-blue-text);
 }
 
 :root[data-theme="dark"] .chip--coral {
-  color: #f96;
+  color: var(--c-accent-coral-label);
 }
 
 /* Linked chips — teal is the only interactive accent. Neutral /
