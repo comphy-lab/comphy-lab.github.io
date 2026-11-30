@@ -163,7 +163,7 @@ body.home-v2 #featured-wrapper {
 }
 
 [data-theme="dark"] .hero__sentence em {
-  color: #d99adc;
+  color: var(--c-brand-purple-text);
 }
 
 .hero__lede {
@@ -373,7 +373,7 @@ body.home-v2 #featured-wrapper {
 }
 
 [data-theme="dark"] .hero__caption-eyebrow {
-  color: #d99adc;
+  color: var(--c-brand-purple-text);
 }
 
 .hero__caption-title {
@@ -765,7 +765,7 @@ body.home-v2 #featured-wrapper {
 }
 
 [data-theme="dark"] .member__photo {
-  color: #d99adc;
+  color: var(--c-brand-purple-text);
   background: color-mix(
     in srgb,
     var(--c-brand-purple) 18%,
