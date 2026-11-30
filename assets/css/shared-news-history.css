@@ -7,9 +7,12 @@
 /* News and History shared variables */
 :root {
   /* Link Colors */
-  --shared-doi-link-color: var(--color-link-doi, #cf4900);
-  --shared-pdf-link-color: var(--color-link-pdf, #0056b3);
-  --shared-doi-link-color-dark: var(--color-link-doi, #ff8650);
+  --shared-doi-link-color: var(--color-link-doi, var(--c-accent-coral-text));
+  --shared-pdf-link-color: var(--color-link-pdf, var(--c-brand-blue));
+  --shared-doi-link-color-dark: var(
+    --color-link-doi,
+    var(--c-accent-coral-text)
+  );
   --shared-pdf-link-color-dark: var(--color-link-pdf, #6fa1ff);
 
   /* Heading Colors */
@@ -346,7 +349,7 @@ div a.pdf-link,
   font-size: 3.6rem;
   font-weight: 700;
   margin: 2.5rem 0 2rem 0;
-  color: var(--color-heading-h1, #68236d);
+  color: var(--color-heading-h1, var(--c-brand-purple));
   position: relative;
   text-align: center;
 }

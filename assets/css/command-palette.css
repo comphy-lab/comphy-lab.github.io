@@ -293,7 +293,7 @@
 
 .shortcut-help-content h2 {
   margin-top: 0;
-  color: #68236d;
+  color: var(--c-brand-purple);
 }
 
 .shortcut-help-content table {
@@ -314,7 +314,7 @@
   padding: 3px 6px;
   font-size: 0.9em;
   line-height: 1.4;
-  color: #68236d;
+  color: var(--c-brand-purple);
   background-color: rgba(104, 35, 109, 0.15);
   border: 1px solid rgba(104, 35, 109, 0.3);
   border-radius: 4px;
@@ -331,7 +331,7 @@
 
 .shortcut-help-footer button {
   padding: 8px 16px;
-  background-color: #68236d;
+  background-color: var(--c-brand-purple);
   color: white;
   border: none;
   border-radius: 6px;
