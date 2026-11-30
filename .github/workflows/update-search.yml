@@ -38,7 +38,12 @@ jobs:
           [[ "$mode" == 100644 && "$kind" == blob && "$path" == search_db.json ]]
           # Read the blob, not a checked-out path that may be a symlink.
           git -C "$tmp" cat-file blob "$object" > "$tmp/search_db.json"
-          python3 .github/scripts/validate-search-index.py "$tmp/search_db.json"
+          # Blog entries must be pages the live blog publishes; drafts and
+          # Quartz-ignored folders 404 there and must not ship their text.
+          curl -fsS --proto '=https' --max-time 30 --max-filesize 2097152 \
+            -o "$tmp/blog-sitemap.xml" https://blogs.comphy-lab.org/sitemap.xml
+          python3 .github/scripts/validate-search-index.py \
+            "$tmp/search_db.json" "$tmp/blog-sitemap.xml"
           install -m 0644 "$tmp/search_db.json" "$INDEX_DESTINATION"
           git add -- "$INDEX_DESTINATION"
           if ! git diff --cached --quiet -- "$INDEX_DESTINATION"; then
@@ -58,9 +63,9 @@ jobs:
         if: steps.prepare.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_COUNT: "1"
           GIT_CONFIG_KEY_0: credential.helper
-          GIT_CONFIG_VALUE_0: '!gh auth git-credential'
+          GIT_CONFIG_VALUE_0: "!gh auth git-credential"
         shell: bash
         run: |
           set -euo pipefail

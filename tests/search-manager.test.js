@@ -48,6 +48,39 @@ describe("search-manager sanitization", () => {
     expect(data[0].url).toBe("https://comphy-lab.org/teaching/#teaching");
   });
 
+  it("filters Quartz-ignored blog folders such as /docs/", async () => {
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      json: () =>
+        Promise.resolve([
+          {
+            title: "Publishing workflow",
+            url: "https://blogs.comphy-lab.org/docs/publishing/#steps",
+            content: "internal docs",
+            priority: 3,
+          },
+          {
+            title: "Templates",
+            url: "https://blogs.comphy-lab.org/templates/post/",
+            content: "template",
+            priority: 3,
+          },
+          {
+            title: "Visual PDEs",
+            url: "https://blogs.comphy-lab.org/Blog/2025-visual-pdes/",
+            content: "public post",
+            priority: 3,
+          },
+        ]),
+    });
+
+    require("../assets/js/search-manager.js");
+
+    const data = await window.SearchManager.loadSearchDatabase();
+
+    expect(data.map((item) => item.title)).toEqual(["Visual PDEs"]);
+  });
+
   it("keeps public pages whose content references internal backlog URLs", async () => {
     global.fetch = jest.fn().mockResolvedValue({
       ok: true,
