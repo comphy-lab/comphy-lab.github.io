@@ -2,7 +2,7 @@
 :root {
   --research-bg-color: var(--color-background);
   --research-text-color: var(--color-text);
-  --research-heading-color: var(--color-heading-h1, #68236d);
+  --research-heading-color: var(--color-heading-h1, var(--c-brand-purple));
   --research-subheading-color: var(--color-blue-bright);
   --research-border-color: var(--color-gray-light);
   --research-section-bg: linear-gradient(
@@ -142,7 +142,9 @@
 /* Main title */
 .research-content h1 {
   font-size: 3em;
-  color: var(--research-heading-color); /* solid fallback; clip+fill when supported */
+  color: var(
+    --research-heading-color
+  ); /* solid fallback; clip+fill when supported */
   margin-bottom: 2rem;
   text-align: center;
   animation: fadeIn 0.8s ease-out;
