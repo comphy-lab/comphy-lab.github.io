@@ -17,8 +17,9 @@
    (Fraunces leads --t-serif) and IBM Plex Sans 700 (no consumer).
 
    Fraunces Fallback is metric-matched Georgia (size-adjust only).
-   It is used while the woff2 is in flight so headings do not rewrap
-   when Fraunces swaps in. The loaded Fraunces face is unchanged.
+   It is used while the woff2 is in flight and reduces the width change
+   when Fraunces swaps in; a heading close to a line break can still
+   rewrap. The loaded Fraunces face is unchanged.
    These four faces match comphy-design-system fonts/fonts.css; their
    unicode-range lists only the code points the Fraunces woff2 files map,
    so glyphs Fraunces lacks (Greek, maths, thin space) fall through to

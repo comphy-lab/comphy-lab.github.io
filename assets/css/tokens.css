@@ -65,8 +65,9 @@
        - IBM Plex Mono: code, DOIs, emails.
        - Cormorant Garamond: reserved for the hero title only (legacy brand).
      'Fraunces Fallback' (fonts/fonts.css) is local Georgia scaled to
-     Fraunces' advance width. It renders while the woff2 is in flight, so
-     headings do not rewrap when Fraunces swaps in. */
+     Fraunces' advance width. It renders while the woff2 is in flight and
+     reduces the width change when Fraunces swaps in; a heading close to a
+     line break can still rewrap. */
   --t-display: 'Cormorant Garamond', 'Fraunces', Georgia, serif;          /* hero only */
   --t-serif:   'Fraunces', 'Fraunces Fallback', 'Source Serif 4', 'Iowan Old Style', Georgia, serif; /* headings + editorial */
   --t-sans:    'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
