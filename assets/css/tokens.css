@@ -7,7 +7,7 @@
 :root {
   /* ---------- Brand hues (from production site) ---------- */
   --c-brand-purple:   #68236d;     /* H1, logo mark, hero grad stop 4 */
-  --c-brand-blue:     #0056b3;     /* H2, links (legacy) */
+  --c-brand-blue:     #0056b3;     /* H2, blue chip. Never a link colour. */
   --c-accent-coral:      #cf4900; /* fills, swatches, chip ground */
   --c-accent-coral-text: #c04400; /* text on paper. Same hue as the fill; darkened for WCAG AA. */
   --c-accent-violet:  #4c6ef5;     /* tags, hero grad stop 3 */
@@ -16,9 +16,10 @@
   /* ---------- Brand hues as text ----------
      Same value as the hue in light mode; lifted in the dark block so
      text clears WCAG AA on dark surfaces. Use these, not raw hex, for
-     brand-coloured type (dark headings, links, eyebrows, chip labels). */
+     brand-coloured type (dark headings, eyebrows, chip labels). Links are
+     teal, not a brand hue: see the `a` rule below. */
   --c-brand-purple-text:  var(--c-brand-purple); /* purple type: dark headings, brand chip */
-  --c-brand-blue-text:    var(--c-brand-blue);   /* blue type: prose links, blue chip */
+  --c-brand-blue-text:    var(--c-brand-blue);   /* blue type: H2 on sites, blue chip */
   --c-eyebrow:            var(--c-brand-purple); /* .eyebrow; muted purple in dark */
   --c-accent-coral-label: #b03c00;  /* coral chip label on its 10% tint; darker than coral-text */
 
@@ -214,13 +215,15 @@ body::before {
     linear-gradient(to bottom, rgba(248,244,236,0.04) 1px, transparent 1px);
 }
 
-a { color: var(--c-brand-blue); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--c-brand-blue) 30%, transparent); transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
-a:hover { color: var(--c-accent-teal); border-bottom-color: var(--c-accent-teal); }
-/* Prose links only. :where() keeps this at the old `a` specificity so
-   classed components and page-level `nav a` / caption rules still win. */
-:root[data-theme="dark"] a:where(:not([class])) { color: var(--c-brand-blue-text); border-bottom-color: color-mix(in srgb, var(--c-brand-blue-text) 30%, transparent); }
+/* Teal is the only link colour, in both themes. --c-accent-teal flips in the
+   dark block, so no dark-mode link rule is needed. Brand purple, blue and
+   coral are never link colours. */
+a { color: var(--c-accent-teal); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--c-accent-teal) 30%, transparent); transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+a:hover { color: var(--c-accent-teal-hover); border-bottom-color: var(--c-accent-teal-hover); }
 
+/* Coral is non-interactive emphasis: never a link, never underlined. */
 strong { color: var(--c-accent-coral-text); font-weight: var(--t-weight-semi); }
+a strong { color: inherit; } /* bold inside a link keeps the link colour */
 
 code { font-family: var(--t-mono); font-size: 0.92em; background: color-mix(in srgb, var(--c-brand-purple) 7%, transparent); padding: 0.08em 0.35em; border-radius: 4px; color: var(--fg-strong); }
 :root[data-theme="dark"] code { background: color-mix(in srgb, var(--c-brand-purple) 22%, transparent); color: #f1dcf4; }
@@ -261,8 +264,8 @@ h3 { font-size: var(--t-h3); }
   text-transform: uppercase;
   color: var(--c-eyebrow);
 }
-/* Dark-scoped repeats keep the old specificity, so page rules such as
-   `:root[data-theme="dark"] a` still lose to these components. */
+/* Dark-scoped repeats keep the old specificity, so page-level dark
+   rules still lose to these components. */
 :root[data-theme="dark"] .eyebrow { color: var(--c-eyebrow); }
 
 .lede { font-size: var(--t-body-lg); line-height: 1.55; color: var(--fg-1); max-width: var(--maxw-read); }
@@ -311,20 +314,20 @@ h3 { font-size: var(--t-h3); }
 :root[data-theme="dark"] .btn { color: var(--c-btn-fg); }
 :root[data-theme="dark"] .btn:hover { color: var(--c-btn-fg); }
 
-/* Legacy pill button (homepage hero) */
+/* Legacy pill button (homepage hero). Teal, like every clickable. */
 .btn-pill {
   display: inline-flex;
   align-items: center;
   padding: 10px 22px;
-  background: var(--c-brand-blue);
-  color: #fff;
+  background: var(--c-accent-teal);
+  color: var(--c-btn-fg);
   border-radius: var(--r-pill);
   font-weight: var(--t-weight-semi);
   font-size: var(--t-small);
   text-decoration: none;
   border-bottom: 0;
 }
-.btn-pill:hover { background: #034a9a; color: #fff; border-bottom-color: transparent; }
+.btn-pill:hover { background: var(--c-accent-teal-hover); color: var(--c-btn-fg); border-bottom-color: transparent; }
 
 .btn-ghost {
   display: inline-flex;

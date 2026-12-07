@@ -35,44 +35,41 @@
 :root {
   /* Color System - Primary Colors */
   --color-primary: var(--c-brand-blue);
-  --color-secondary: #2b2b2b;
+  --color-secondary: var(--c-paper-tint);
   --color-heading-h1: var(--c-brand-purple); /* Purple for h1 headings */
-  --color-heading-h2: #0156b3; /* Blue for h2 */
-  --color-heading-h3: #333; /* Dark gray for h3 */
-  --color-text: #333;
+  --color-heading-h2: var(--c-brand-blue);
+  --color-heading-h3: var(--fg-strong);
+  --color-text: var(--fg-1);
   --color-background: var(--c-paper);
-  --color-link: var(--c-brand-blue);
-  --color-link-hover: #004494;
+  --color-link: var(--c-accent-teal);
+  --color-link-hover: var(--c-accent-teal-hover);
 
   /* Color System - Neutrals */
   --color-white: #fff;
   --color-black: #000;
-  --color-near-black: #1a1a1a;
-  --color-gray-light: #f3f3f3;
-  --color-gray-medium: #666;
-  --color-gray-dark: #333;
-  --color-gray-xdark: #1e1e1e;
-  --color-gray-xxxdark: #121212;
+  --color-near-black: var(--fg-strong);
+  --color-gray-light: var(--c-paper-tint);
+  --color-gray-medium: var(--fg-2);
+  --color-gray-dark: var(--fg-1);
+  --color-gray-xdark: var(--c-surface-strong);
+  --color-gray-xxxdark: var(--c-paper);
 
   /* Color System - Accents */
   --color-strong: var(--c-accent-coral-text);
   --color-blue-bright: var(--c-accent-violet);
-  --color-blue-darker: #364fc7;
+  --color-blue-darker: var(--hero-grad-4);
   --color-red-bright: var(--c-accent-red);
-  --color-orange-bright: #e76b39;
-  --color-bluesky: #0085ff;
-  --color-linkedin: #0077b5;
 
   /* Color System - Status */
-  --color-success: #28a745;
-  --color-info: #17a2b8;
-  --color-warning: #ffc107;
-  --color-danger: #dc3545;
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-danger: var(--c-danger);
 
-  /* Color System - Links */
-  --color-link-doi: var(--color-strong);
-  --color-link-pdf: var(--color-primary);
-  --color-link-youtube: var(--color-strong);
+  /* Color System - Links. Teal is the only link colour; coral and
+     blue are never link colours. */
+  --color-link-doi: var(--color-link);
+  --color-link-pdf: var(--color-link);
+  --color-link-youtube: var(--color-link);
 
   /* Color System - Transparent Colors */
   --color-black-alpha-05: rgba(0, 0, 0, 0.05);
@@ -94,26 +91,101 @@
   --color-white-alpha-70: rgba(255, 255, 255, 0.7);
   --color-white-alpha-85: rgba(255, 255, 255, 0.85);
   --color-white-alpha-95: rgba(255, 255, 255, 0.95);
-  --color-primary-alpha-05: rgba(0, 86, 179, 0.05);
-  --color-primary-alpha-10: rgba(0, 86, 179, 0.1);
-  --color-primary-alpha-15: rgba(0, 86, 179, 0.15);
-  --color-primary-alpha-20: rgba(0, 86, 179, 0.2);
-  --color-primary-alpha-25: rgba(0, 86, 179, 0.25);
-  --color-primary-alpha-30: rgba(0, 86, 179, 0.3);
-  --color-blue-bright-alpha-05: rgba(76, 110, 245, 0.05);
-  --color-blue-bright-alpha-08: rgba(76, 110, 245, 0.08);
-  --color-blue-bright-alpha-10: rgba(76, 110, 245, 0.1);
-  --color-blue-bright-alpha-15: rgba(76, 110, 245, 0.15);
-  --color-blue-bright-alpha-20: rgba(76, 110, 245, 0.2);
-  --color-blue-bright-alpha-25: rgba(76, 110, 245, 0.25);
-  --color-blue-bright-alpha-30: rgba(76, 110, 245, 0.3);
-  --color-blue-bright-alpha-40: rgba(76, 110, 245, 0.4);
-  --color-blue-bright-alpha-50: rgba(76, 110, 245, 0.5);
-  --color-blue-bright-alpha-80: rgba(76, 110, 245, 0.8);
-  --color-red-darker-alpha-20: rgba(250, 82, 82, 0.2);
-  --color-header-base-alpha-15: rgba(104, 35, 109, 0.15);
-  --color-header-base-alpha-20: rgba(104, 35, 109, 0.2);
-  --color-peru-alpha-35: rgba(205, 133, 63, 0.35);
+  --color-primary-alpha-05: color-mix(
+    in srgb,
+    var(--c-brand-blue) 5%,
+    transparent
+  );
+  --color-primary-alpha-10: color-mix(
+    in srgb,
+    var(--c-brand-blue) 10%,
+    transparent
+  );
+  --color-primary-alpha-15: color-mix(
+    in srgb,
+    var(--c-brand-blue) 15%,
+    transparent
+  );
+  --color-primary-alpha-20: color-mix(
+    in srgb,
+    var(--c-brand-blue) 20%,
+    transparent
+  );
+  --color-primary-alpha-25: color-mix(
+    in srgb,
+    var(--c-brand-blue) 25%,
+    transparent
+  );
+  --color-primary-alpha-30: color-mix(
+    in srgb,
+    var(--c-brand-blue) 30%,
+    transparent
+  );
+  --color-blue-bright-alpha-05: color-mix(
+    in srgb,
+    var(--c-accent-violet) 5%,
+    transparent
+  );
+  --color-blue-bright-alpha-08: color-mix(
+    in srgb,
+    var(--c-accent-violet) 8%,
+    transparent
+  );
+  --color-blue-bright-alpha-10: color-mix(
+    in srgb,
+    var(--c-accent-violet) 10%,
+    transparent
+  );
+  --color-blue-bright-alpha-15: color-mix(
+    in srgb,
+    var(--c-accent-violet) 15%,
+    transparent
+  );
+  --color-blue-bright-alpha-20: color-mix(
+    in srgb,
+    var(--c-accent-violet) 20%,
+    transparent
+  );
+  --color-blue-bright-alpha-25: color-mix(
+    in srgb,
+    var(--c-accent-violet) 25%,
+    transparent
+  );
+  --color-blue-bright-alpha-30: color-mix(
+    in srgb,
+    var(--c-accent-violet) 30%,
+    transparent
+  );
+  --color-blue-bright-alpha-40: color-mix(
+    in srgb,
+    var(--c-accent-violet) 40%,
+    transparent
+  );
+  --color-blue-bright-alpha-50: color-mix(
+    in srgb,
+    var(--c-accent-violet) 50%,
+    transparent
+  );
+  --color-blue-bright-alpha-80: color-mix(
+    in srgb,
+    var(--c-accent-violet) 80%,
+    transparent
+  );
+  --color-red-darker-alpha-20: color-mix(
+    in srgb,
+    var(--c-accent-red) 20%,
+    transparent
+  );
+  --color-header-base-alpha-15: color-mix(
+    in srgb,
+    var(--c-brand-purple) 15%,
+    transparent
+  );
+  --color-header-base-alpha-20: color-mix(
+    in srgb,
+    var(--c-brand-purple) 20%,
+    transparent
+  );
 
   /* Typography */
   --font-primary:
@@ -122,10 +194,7 @@
   --font-display: "Cormorant Garamond", georgia, "Times New Roman", serif;
 
   /* Heading Styling */
-  --h2-gradient-start: #2b65c6;
-  --h2-gradient-end: #0e4594;
-  --h2-border-color: #2278d4;
-  --h2-shadow-color: rgba(14, 69, 148, 0.2);
+  --h2-border-color: var(--c-brand-blue-text);
 
   /* Box shadows come from tokens.css (--shadow-sm/md/lg/soft). */
 
@@ -144,9 +213,13 @@
   /* Component Specific - Header */
   --header-bg: var(--color-header-base-alpha-15);
   --header-shadow: var(--color-header-base-alpha-20);
-  --nav-item-bg: var(--color-white-alpha-25);
-  --nav-item-color: var(--color-near-black);
-  --nav-item-hover-bg: var(--color-white-alpha-35);
+  --nav-item-bg: color-mix(in srgb, var(--c-surface-strong) 25%, transparent);
+  --nav-item-color: var(--fg-strong);
+  --nav-item-hover-bg: color-mix(
+    in srgb,
+    var(--c-surface-strong) 35%,
+    transparent
+  );
   --nav-item-shadow: var(--color-black-alpha-10);
   --nav-item-hover-shadow: var(--color-black-alpha-15);
   --mobile-nav-bg: var(--color-white-alpha-95);
@@ -156,13 +229,13 @@
   /* Component Specific - Icon Colors */
   --icon-color: var(--color-text);
   --icon-color-inherited: inherit;
-  --icon-color-bluesky: var(--color-bluesky);
-  --icon-color-linkedin: var(--color-linkedin);
-  --icon-color-x-twitter: var(--color-black);
-  --icon-color-wikipedia: var(--color-black);
-  --icon-color-github: var(--icon-color-inherited);
-  --icon-color-google-scholar: var(--color-orange-bright);
-  --icon-color-newspaper: var(--c-brand-purple);
+  --icon-color-bluesky: currentcolor;
+  --icon-color-linkedin: currentcolor;
+  --icon-color-x-twitter: currentcolor;
+  --icon-color-wikipedia: currentcolor;
+  --icon-color-github: currentcolor;
+  --icon-color-google-scholar: currentcolor;
+  --icon-color-newspaper: var(--c-brand-purple-text);
   --icon-color-footer-social: var(--color-white);
 
   /* Component Specific - Intro Section */
@@ -177,12 +250,12 @@
   --intro-title-text-color: transparent;
   --intro-subtitle-text: var(--color-near-black);
   --intro-subtitle-shadow: var(--color-black-alpha-20);
-  --intro-subtitle-button-bg: rgba(3, 102, 214, 0.9);
-  --intro-subtitle-button-bg-hover: rgb(3, 102, 214);
-  --intro-subtitle-button-text: var(--color-white);
+  --intro-subtitle-button-bg: var(--c-accent-teal);
+  --intro-subtitle-button-bg-hover: var(--c-accent-teal-hover);
+  --intro-subtitle-button-text: var(--c-btn-fg);
   --intro-caption-text: var(--color-near-black);
-  --intro-caption-link: var(--color-blue-bright);
-  --intro-caption-link-hover: var(--color-blue-darker);
+  --intro-caption-link: var(--c-accent-teal);
+  --intro-caption-link-hover: var(--c-accent-teal-hover);
   --intro-more-btn-bg: var(--color-white-alpha-30);
   --intro-more-btn-bg-hover: var(--color-white-alpha-40);
   --intro-more-btn-text: var(--color-near-black);
@@ -205,7 +278,6 @@
 
   /* Component Specific - Strong Text */
   --strong-text-color: var(--color-strong, var(--c-accent-coral-text));
-  --strong-highlight-color: var(--color-peru-alpha-35);
   --strong-badge-bg-start: var(--color-blue-bright-alpha-10);
   --strong-badge-bg-end: var(--color-blue-bright-alpha-05);
   --strong-badge-bg-hover-start: var(--color-blue-bright-alpha-15);
@@ -231,7 +303,7 @@
   /* Team Member variables are now defined in team.css */
 
   /* Component Specific - Featured Paper */
-  --featured-paper-bg: #f5f5f7;
+  --featured-paper-bg: var(--c-surface-strong);
   --featured-paper-border: var(--color-black-alpha-10);
   --featured-paper-shadow: var(--shadow-md);
   --tag-bg: var(--color-blue-bright-alpha-15);
@@ -274,26 +346,10 @@
 
 /* Dark Theme Variables */
 [data-theme="dark"] {
-  /* Core Colors */
-  --color-primary: #4c8dff;
-  --color-secondary: #a0a0a0;
-  --color-text: #f0f0f0;
-  --color-heading-h1: #9a349f;
-  --color-heading-h2: #4c8dff;
-  --color-heading-h3: #e0e0e0;
-  --color-background: var(--color-gray-xxxdark);
-  --color-link: #4c8dff;
-  --color-link-hover: #6fa1ff;
-  --color-gray-dark: #a0a0a0;
-  --color-gray-xdark: #2a2a2a;
-  --color-gray-footer-bg: #333;
-  --color-strong: #ff8650;
-
-  /* Status Colors */
-  --color-success: #5cb85c;
-  --color-info: #5bc0de;
-  --color-warning: #f0ad4e;
-  --color-danger: #d9534f;
+  /* Core colours (primary, text, headings, links, strong, background)
+     come from bridge.css, and --color-secondary from its :root alias;
+     all are design-system tokens that carry their own dark values. */
+  --color-gray-dark: var(--fg-2);
 
   /* Transparent Colors */
   --color-black-alpha-20: rgba(0, 0, 0, 0.2);
@@ -306,50 +362,101 @@
   --color-white-alpha-40: rgba(255, 255, 255, 0.4);
 
   /* Dark Theme Specific Alpha Colors */
-  --color-header-base-alpha-75: rgba(40, 15, 45, 0.75);
+  --color-header-base-alpha-75: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--c-brand-purple) 25%, var(--c-paper)) 75%,
+    transparent
+  );
   --color-header-base-alpha-40: rgba(0, 0, 0, 0.4);
-  --color-dark-gray-alpha-60: rgba(30, 30, 30, 0.6);
-  --color-dark-gray-alpha-70: rgba(30, 30, 38, 0.7);
-  --color-dark-gray-alpha-80: rgba(40, 40, 40, 0.8);
-  --color-dark-gray-alpha-95: rgba(30, 30, 35, 0.95);
-  --color-darker-gray-alpha-75: rgba(35, 35, 45, 0.75);
-  --color-darker-gray-alpha-85: rgba(30, 30, 38, 0.85);
-  --color-darkest-gray-alpha-40: rgba(30, 30, 30, 0.4);
-  --color-darkest-gray-alpha-50: rgba(60, 60, 70, 0.5);
-  --color-blue-light-alpha-30: rgba(59, 130, 255, 0.3);
-  --color-blue-light-alpha-40: rgba(111, 161, 255, 0.4);
-  --color-blue-light-alpha-60: rgba(111, 161, 255, 0.6);
-  --color-blue-lighter-alpha-80: rgba(33, 107, 255, 0.8);
-  --color-blue-lighter-alpha-90: rgba(59, 130, 255, 0.9);
-  --color-red-light-alpha-30: rgba(255, 137, 137, 0.3);
-  --color-red-light-alpha-20: rgba(255, 137, 137, 0.2);
-  --color-tag-dark-bg: rgba(40, 44, 52, 0.8);
-
-  /* Heading Styling */
-  --h2-gradient-start: #78aaff;
-  --h2-gradient-end: #4a7dff;
-  --h2-border-color: #589fff;
-  --h2-shadow-color: rgba(74, 125, 255, 0.4);
+  --color-dark-gray-alpha-60: color-mix(
+    in srgb,
+    var(--c-surface-strong) 60%,
+    transparent
+  );
+  --color-dark-gray-alpha-70: color-mix(
+    in srgb,
+    var(--c-surface-strong) 70%,
+    transparent
+  );
+  --color-dark-gray-alpha-80: color-mix(
+    in srgb,
+    var(--c-surface-strong) 80%,
+    transparent
+  );
+  --color-dark-gray-alpha-95: color-mix(
+    in srgb,
+    var(--c-surface-strong) 95%,
+    transparent
+  );
+  --color-darker-gray-alpha-75: color-mix(
+    in srgb,
+    var(--c-surface-strong) 75%,
+    transparent
+  );
+  --color-darker-gray-alpha-85: color-mix(
+    in srgb,
+    var(--c-surface-strong) 85%,
+    transparent
+  );
+  --color-darkest-gray-alpha-40: color-mix(
+    in srgb,
+    var(--c-surface-strong) 40%,
+    transparent
+  );
+  --color-darkest-gray-alpha-50: color-mix(
+    in srgb,
+    var(--c-paper-tint) 50%,
+    transparent
+  );
+  --color-blue-light-alpha-30: color-mix(
+    in srgb,
+    var(--c-brand-blue-text) 30%,
+    transparent
+  );
+  --color-blue-light-alpha-40: color-mix(
+    in srgb,
+    var(--c-brand-blue-text) 40%,
+    transparent
+  );
+  --color-blue-light-alpha-60: color-mix(
+    in srgb,
+    var(--c-brand-blue-text) 60%,
+    transparent
+  );
+  --color-red-light-alpha-30: color-mix(
+    in srgb,
+    var(--hero-grad-1) 30%,
+    transparent
+  );
+  --color-red-light-alpha-20: color-mix(
+    in srgb,
+    var(--hero-grad-1) 20%,
+    transparent
+  );
+  --color-tag-dark-bg: color-mix(
+    in srgb,
+    var(--c-surface-strong) 80%,
+    transparent
+  );
 
   /* Header Elements */
   --header-bg: var(--color-header-base-alpha-75);
   --header-shadow: var(--color-header-base-alpha-40);
   --nav-item-bg: var(--color-dark-gray-alpha-60);
-  --nav-item-color: var(--color-white);
   --nav-item-hover-bg: var(--color-dark-gray-alpha-80);
   --nav-item-shadow: var(--color-black-alpha-30);
   --nav-item-hover-shadow: var(--color-black-alpha-40);
   --mobile-nav-bg: var(--color-dark-gray-alpha-95);
   --mobile-nav-shadow: var(--color-black-alpha-30);
-  --mobile-nav-item-hover-bg: var(--color-darkest-gray-alpha-50);
+  --mobile-nav-item-hover-bg: color-mix(
+    in srgb,
+    var(--fg-strong) 8%,
+    transparent
+  );
 
   /* Icon Colors */
-  --icon-color: var(--color-white);
-  --icon-color-x-twitter: var(--color-white);
-  --icon-color-wikipedia: var(--color-white);
-  --icon-color-github: var(--color-white);
-  --icon-color-google-scholar: var(--color-white);
-  --icon-color-newspaper: #9a349f;
+  /* Social icons use currentcolor from :root, so they follow the
+     surrounding ink token in both themes. */
 
   /* Intro Section */
   --intro-content-bg-start: var(--color-darker-gray-alpha-75);
@@ -364,46 +471,33 @@
   --intro-title-text-stroke: var(--color-white-alpha-15);
   --intro-subtitle-text: var(--color-text);
   --intro-subtitle-shadow: var(--color-black-alpha-40);
-  --intro-subtitle-button-bg: var(--color-blue-lighter-alpha-80);
-  --intro-subtitle-button-bg-hover: var(--color-blue-lighter-alpha-90);
-  --intro-subtitle-button-text: var(--color-white);
   --intro-subtitle-button-shadow: var(--color-black-alpha-25);
   --intro-subtitle-button-shadow-hover: var(--color-blue-light-alpha-30);
   --intro-subtitle-button-text-shadow: var(--color-black-alpha-20);
   --intro-caption-text: var(--color-text);
-  --intro-caption-link: #6fa1ff;
-  --intro-caption-link-hover: #8bb5ff;
 
   /* About Section */
-  --about-grid-bg: #1a1a1a;
-  --about-grid-bg-start: #1a1a1a;
-  --about-grid-bg-end: #1a1a1a;
+  --about-grid-bg: var(--c-paper-tint);
+  --about-grid-bg-start: var(--c-paper-tint);
+  --about-grid-bg-end: var(--c-paper-tint);
   --about-grid-border: var(--color-white-alpha-10);
   --about-social-bg: var(--color-gray-xdark);
   --about-social-border: var(--color-white-alpha-10);
-  --about-social-header-text: #9a349f;
+  --about-social-header-text: var(--c-brand-purple-text);
   --about-social-header-border: var(--color-white-alpha-10);
   --about-scrollbar-thumb: var(--color-white-alpha-20);
-  --about-desc-text: #e6e6e6; /* Brighter text color for better readability */
+  --about-desc-text: var(--fg-1);
   --about-desc-h1-text: var(--color-heading-h1);
-  --about-desc-h2-text: #6e8aff;
+  --about-desc-h2-text: var(--c-brand-blue-text);
   --about-desc-h3-text: var(--color-heading-h3);
   --about-desc-h3-border: var(--color-red-light-alpha-30);
   --about-desc-h3-shadow: var(--color-red-light-alpha-20);
-  --strong-text-color: #e5c070;
-  --strong-text-color-dark: #e5c070;
-
-  /* Link Colors */
-  --link-pdf-color: #6fa1ff;
-  --link-doi-color: #ff8650;
 
   /* News Section */
   --news-img-shadow: var(--color-black-alpha-40);
 
   /* Footer */
-  --footer-bg: var(--color-gray-footer-bg);
-  --footer-text: var(--color-white);
-  --footer-link: var(--color-white);
+  /* Footer colours come from bridge.css. */
 
   /* Team Member variables are now defined in team.css */
 
@@ -421,19 +515,19 @@
   --research-content-bg: var(--color-darkest-gray-alpha-40);
   --research-h2-border: var(--color-blue-bright-alpha-30);
   --research-list-border: var(--color-blue-bright-alpha-30);
-  --research-list-text: var(--color-secondary);
+  --research-list-text: var(--fg-2);
 
   /* Join Us Section */
   --join-content-bg: var(--color-darkest-gray-alpha-40);
-  --position-h2-text: #6fa1ff;
+  --position-h2-text: var(--c-brand-blue-text);
   --position-h2-border: var(--color-blue-light-alpha-30);
   --application-info-bg: var(--color-blue-bright-alpha-15);
   --funding-info-bg: var(--color-blue-bright-alpha-15);
-  --external-link: #6fa1ff;
-  --external-link-hover: #9cbeff;
+  --external-link: var(--c-accent-teal);
+  --external-link-hover: var(--c-accent-teal-hover);
 
   /* Markdown */
-  --markdown-blockquote-text: var(--color-secondary);
+  --markdown-blockquote-text: var(--fg-2);
   --markdown-hr-color: var(--color-white-alpha-10);
 
   /* Copyable */
@@ -544,14 +638,10 @@ strong:not(
 ),
 #news-content strong:not(a strong, a *),
 .s-about__desc strong:not(a strong, a *) {
+  /* Coral is non-interactive emphasis: no underline or highlight band,
+     so bold names never read as links. */
   font-weight: 600;
   color: var(--strong-text-color);
-  background: linear-gradient(
-    transparent 80%,
-    var(--strong-highlight-color) 100%
-  );
-  padding: 0 2px;
-  border-radius: 2px;
 }
 
 /* Links */
@@ -711,7 +801,7 @@ a:hover {
 [data-theme="dark"] .s-header__nav-list .fa-wikipedia-w,
 [data-theme="dark"] .team-member .fa-wikipedia-w,
 [data-theme="dark"] .footer-right .fa-wikipedia-w {
-  color: var(--color-white) !important;
+  color: currentcolor !important;
 }
 
 /* Icon hover effects */
@@ -1471,7 +1561,7 @@ h3.news-header {
   font-size: 1.5rem;
   font-family: var(--font-primary);
   font-weight: 500;
-  color: var(--color-strong);
+  color: var(--color-link);
   background: none;
   border: none;
   letter-spacing: 0.01em;
@@ -1485,18 +1575,18 @@ h3.news-header {
 
 .s-news__history-btn:hover,
 .s-news__history-btn:focus {
-  color: #e26b33;
+  color: var(--color-link-hover);
   transform: translateY(-1px);
   text-decoration: none;
 }
 
 .s-news__history-btn:active {
-  color: #cc3c00;
+  color: var(--color-link-hover);
   transform: translateY(1px);
 }
 
 [data-theme="dark"] .s-news__history-btn {
-  color: var(--link-doi-color);
+  color: var(--color-link);
   background: none;
   border: none;
 }

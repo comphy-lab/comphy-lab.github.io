@@ -52,7 +52,11 @@
   --footer-link: var(--fg-1);
   --edit-link-text: var(--fg-2);
   --edit-link-border: var(--c-border);
-  --edit-link-bg-hover: rgba(37, 76, 74, 0.08);
+  --edit-link-bg-hover: color-mix(
+    in srgb,
+    var(--c-accent-teal) 8%,
+    transparent
+  );
   --edit-link-border-hover: var(--c-accent-teal);
   --icon-color-footer-social: var(--fg-2);
 }
@@ -82,7 +86,11 @@
   --footer-link: var(--fg-1);
   --edit-link-text: var(--fg-2);
   --edit-link-border: var(--c-border);
-  --edit-link-bg-hover: rgba(106, 194, 189, 0.12);
+  --edit-link-bg-hover: color-mix(
+    in srgb,
+    var(--c-accent-teal) 12%,
+    transparent
+  );
   --edit-link-border-hover: var(--c-accent-teal);
   --icon-color-footer-social: var(--fg-2);
 }
@@ -123,6 +131,16 @@ h5,
 h6 {
   font-family: var(--t-serif);
   font-style: normal;
+}
+
+/* Form controls do not inherit the page font by default, so the theme
+   toggle, command-palette button and copy buttons fell back to Arial.
+   Class rules that set their own size or weight still win. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 /* --- 5. Design-system primitives (lifted from the style guide) --- */
