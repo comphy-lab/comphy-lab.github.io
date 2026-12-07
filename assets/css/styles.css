@@ -644,6 +644,18 @@ strong:not(
   color: var(--strong-text-color);
 }
 
+/* Bold inside a link keeps the link colour. These selectors outrank the
+   component strong rules (.markdown-content, .teaching-content,
+   .s-about__desc), which would otherwise paint linked bold text in ink. */
+.markdown-content a strong,
+.markdown-content a b,
+.teaching-content a strong,
+.teaching-content a b,
+.s-about__desc a strong,
+.s-about__desc a b {
+  color: inherit;
+}
+
 /* Links */
 a {
   color: var(--color-link);
