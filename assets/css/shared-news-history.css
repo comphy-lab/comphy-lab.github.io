@@ -6,14 +6,11 @@
 
 /* News and History shared variables */
 :root {
-  /* Link Colors */
-  --shared-doi-link-color: var(--color-link-doi, var(--c-accent-coral-text));
-  --shared-pdf-link-color: var(--color-link-pdf, var(--c-brand-blue));
-  --shared-doi-link-color-dark: var(
-    --color-link-doi,
-    var(--c-accent-coral-text)
-  );
-  --shared-pdf-link-color-dark: var(--color-link-pdf, #6fa1ff);
+  /* Link colours. Teal is the only link colour in both themes. */
+  --shared-doi-link-color: var(--color-link-doi, var(--c-accent-teal));
+  --shared-pdf-link-color: var(--color-link-pdf, var(--c-accent-teal));
+  --shared-doi-link-color-dark: var(--color-link-doi, var(--c-accent-teal));
+  --shared-pdf-link-color-dark: var(--color-link-pdf, var(--c-accent-teal));
 
   /* Heading Colors */
   --shared-h3-color: var(--color-heading-h3);
@@ -39,34 +36,35 @@
   --news-history-box-shadow-dark: 0 4px 24px rgba(0, 0, 0, 0.18);
 }
 
-/* Strong tag styling - unified for both sections */
-.history-news-box strong,
-.teaching-content strong,
-.markdown-content strong,
-#news-content strong,
-.s-about__desc strong,
-body strong,
-li strong,
-ul strong,
-p strong,
-div strong,
-section strong {
+/* Strong tag styling - unified for both sections. Bold inside a link
+   keeps the link colour: coral is never a link colour. */
+.history-news-box strong:not(a *),
+.teaching-content strong:not(a *),
+.markdown-content strong:not(a *),
+#news-content strong:not(a *),
+.s-about__desc strong:not(a *),
+body strong:not(a *),
+li strong:not(a *),
+ul strong:not(a *),
+p strong:not(a *),
+div strong:not(a *),
+section strong:not(a *) {
   font-weight: 700;
   color: var(--c-accent-coral-text) !important;
 }
 
 /* Dark mode strong tag styling */
-[data-theme="dark"] .history-news-box strong,
-[data-theme="dark"] .teaching-content strong,
-[data-theme="dark"] .markdown-content strong,
-[data-theme="dark"] #news-content strong,
-[data-theme="dark"] .s-about__desc strong,
-[data-theme="dark"] body strong,
-[data-theme="dark"] li strong,
-[data-theme="dark"] ul strong,
-[data-theme="dark"] p strong,
-[data-theme="dark"] div strong,
-[data-theme="dark"] section strong {
+[data-theme="dark"] .history-news-box strong:not(a *),
+[data-theme="dark"] .teaching-content strong:not(a *),
+[data-theme="dark"] .markdown-content strong:not(a *),
+[data-theme="dark"] #news-content strong:not(a *),
+[data-theme="dark"] .s-about__desc strong:not(a *),
+[data-theme="dark"] body strong:not(a *),
+[data-theme="dark"] li strong:not(a *),
+[data-theme="dark"] ul strong:not(a *),
+[data-theme="dark"] p strong:not(a *),
+[data-theme="dark"] div strong:not(a *),
+[data-theme="dark"] section strong:not(a *) {
   color: var(--c-accent-coral-text) !important;
 }
 

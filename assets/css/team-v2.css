@@ -447,18 +447,17 @@
   }
 }
 
-/* Alumni thesis link — PDF icon + italic title, coral accent.
-   Coral as text uses --c-accent-coral-text (design system), not the
-   --c-accent-coral fill, which is 4.49:1 on the tile and fails AA.
-   The token also carries the dark-mode value, so no dark override. */
+/* Alumni thesis link — PDF icon + italic title. Links are teal, the
+   design system's only interactive colour; coral stays for
+   non-interactive emphasis. The tokens carry their dark values. */
 .t-member__thesis {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: var(--c-accent-coral-text);
+  color: var(--c-accent-teal);
   border-bottom: 1px solid
-    color-mix(in srgb, var(--c-accent-coral-text) 30%, transparent);
+    color-mix(in srgb, var(--c-accent-teal) 30%, transparent);
   text-decoration: none;
   margin-top: 4px;
   padding-bottom: 1px;
@@ -469,8 +468,8 @@
 }
 
 .t-member__thesis:hover {
-  color: var(--c-accent-teal);
-  border-bottom-color: var(--c-accent-teal);
+  color: var(--c-accent-teal-hover);
+  border-bottom-color: var(--c-accent-teal-hover);
 }
 
 .t-member__thesis i {
