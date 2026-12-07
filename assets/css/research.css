@@ -145,6 +145,7 @@
   color: var(
     --research-heading-color
   ); /* solid fallback; clip+fill when supported */
+
   margin-bottom: 2rem;
   text-align: center;
   animation: fadeIn 0.8s ease-out;
