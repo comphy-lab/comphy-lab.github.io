@@ -547,20 +547,6 @@
       }
     ]
   },
-  "/assets/images/team/4.jpg": {
-    "width": 400,
-    "height": 400,
-    "sources": [
-      {
-        "src": "/assets/images/team/4-200.webp",
-        "width": 200
-      },
-      {
-        "src": "/assets/images/team/4.webp",
-        "width": 400
-      }
-    ]
-  },
   "/assets/images/team/5.jpg": {
     "width": 400,
     "height": 400,
