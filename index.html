@@ -227,7 +227,7 @@ description: >-
       <article class="member {% if m.is_pi %}member--pi{% endif %}">
         <div class="member__photo">
           {% if m.photo %}
-            <img src="{{ m.photo }}" alt="Portrait of {{ m.name }}" loading="lazy" decoding="async" />
+            <img src="{{ m.photo }}" alt="{% if m.photo_alt %}{{ m.photo_alt | escape }}{% else %}Portrait of {{ m.name }}{% endif %}" loading="lazy" decoding="async" />
           {% else %}
             {%- comment -%}Strip the longest title prefix first so "Adj. Prof. X" doesn't lose the "Prof. " inside it before "Adj. Prof. " matches.{%- endcomment -%}
             {%- assign clean = m.name | replace: "Adj. Prof. ", "" | replace: "Prof. ", "" | replace: "Dr. ", "" -%}
